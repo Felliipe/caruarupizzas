@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Cuida! Pizzaria</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brand: {
+            yellow: '#FDC936',
+            red: '#D9381E',
+            brown: '#4A2C2A',
+            light: '#FFF8E1'
+          }
+        },
+        fontFamily: {
+          sans: ['Quicksand', 'sans-serif'],
+          display: ['"Anton"', 'sans-serif'],
+        },
+        animation: {
+          'slide-up-infinite': 'slide-up 6s linear infinite',
+          'slide-up-3': 'slide-up-3 4s linear infinite',
+          'breathing': 'breathing 3s ease-in-out infinite',
+          'floating': 'floating 3s ease-in-out infinite',
+        },
+        keyframes: {
+          'floating': {
+            '0%, 100%': { transform: 'translateY(0)' },
+            '50%': { transform: 'translateY(-10px)' },
+          },
+          'slide-up': {
+            '0%': { transform: 'translateY(0)' },
+            '100%': { transform: 'translateY(-83.33%)' }, // 5/6 items
+          },
+          'slide-up-3': {
+            '0%': { transform: 'translateY(0)' },
+            '100%': { transform: 'translateY(-66.66%)' }, // 2/3 items
+          },
+          'breathing': {
+            '0%, 100%': { transform: 'scale(1)' },
+            '50%': { transform: 'scale(1.05)' },
+          }
+        }
+      }
+    }
+  }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Quicksand:wght@400;500;600;700&display=swap"
+  rel="stylesheet">
+<style>
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: #000000;
+    /* Kept black to minimize rubber-band visual glitch */
+    color: #4A2C2A;
+    touch-action: manipulation;
+    /* Restore scrolling/panning, disable double-tap zoom */
+    overscroll-behavior-y: none;
+    /* Prevent pull-to-refresh/rubber-banding on vertical scroll */
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #e5e7eb;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #d1d5db;
+  }
+
+  /* Print Styles */
+  @media print {
+    body * {
+      visibility: hidden;
+    }
+
+    .printable-receipt,
+    .printable-receipt * {
+      visibility: visible;
+    }
+
+    .printable-receipt {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+    }
+
+    /* Hide all other modals/overlays */
+    .fixed:not(:has(.printable-receipt)) {
+      display: none !important;
+    }
+  }
+</style>
+
+<link rel="stylesheet" href="/index.css">
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "recharts": "https://aistudiocdn.com/recharts@^3.4.1"
+  }
+}
+</script>
+  <script type="module" crossorigin src="/assets/index-CVE0Qanw.js"></script>
+</head>
+
+<body>
+  <div id="root"></div>
+</body>
+
+</html>
